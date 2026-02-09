@@ -4,6 +4,9 @@ import java.net.Socket;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+
+// Classe client mode ByteColl
+// Usage: ByteCollClient <host> <port> <classFile> <className> <method> [arg1 arg2 ...]
 public class ByteCollClient {
     public static void main(String[] args) throws Exception {
         if (args.length < 5) {
@@ -21,8 +24,9 @@ public class ByteCollClient {
             System.arraycopy(args, 5, methodArgs, 0, methodArgs.length);
         }
 
-        byte[] classBytes = Files.readAllBytes(classFile);
+        byte[] classBytes = Files.readAllBytes(classFile); // Charge le code
 
+        // Envoi
         try (Socket socket = new Socket(host, port)) {
             OutputStream out = socket.getOutputStream();
             ByteStream.toStream(out, "BYTEColl");
@@ -39,6 +43,7 @@ public class ByteCollClient {
         }
     }
 
+    // Envoi de bytes
     private static void sendBytes(OutputStream out, byte[] data) throws IOException {
         ByteStream.toStream(out, data.length);
         out.write(data);
